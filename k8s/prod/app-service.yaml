@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: comida-api-service
+  namespace: ejercicio2-prod
+  labels:
+    app: comida-api
+    environment: production
+spec:
+  selector:
+    app: comida-api
+  ports:
+  - port: 80
+    targetPort: 8080
+    protocol: TCP
+  type: ClusterIP
+

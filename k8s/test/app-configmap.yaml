@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: comida-api-config
+  namespace: ejercicio2-test
+data:
+  SPRING_PROFILES_ACTIVE: "test"
+  SERVER_PORT: "8080"
+  LOGGING_LEVEL_COM_EJERCICIO2: "DEBUG"
+  LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_SECURITY: "DEBUG"
+

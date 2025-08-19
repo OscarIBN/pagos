@@ -1,0 +1,11 @@
+com\ejercicio2\config\TestDataInitializer.class
+com\ejercicio2\dto\ComidaRequest.class
+com\ejercicio2\ComidaApiApplication.class
+com\ejercicio2\config\DataInitializer.class
+com\ejercicio2\config\DataInitializationConfig.class
+com\ejercicio2\config\OpenApiConfig.class
+com\ejercicio2\model\Comida.class
+com\ejercicio2\service\ComidaService.class
+com\ejercicio2\repository\ComidaRepository.class
+com\ejercicio2\config\SecurityConfig.class
+com\ejercicio2\controller\ComidaController.class

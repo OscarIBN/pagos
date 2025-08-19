@@ -1,0 +1,96 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: comida-api
+  namespace: ejercicio2-prod
+  labels:
+    app: comida-api
+    environment: production
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: comida-api
+  template:
+    metadata:
+      labels:
+        app: comida-api
+        environment: production
+    spec:
+      containers:
+      - name: comida-api
+        image: comida-api:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8080
+        env:
+        - name: SPRING_PROFILES_ACTIVE
+          valueFrom:
+            configMapKeyRef:
+              name: comida-api-config
+              key: SPRING_PROFILES_ACTIVE
+        - name: SERVER_PORT
+          valueFrom:
+            configMapKeyRef:
+              name: comida-api-config
+              key: SERVER_PORT
+        - name: SPRING_DATASOURCE_URL
+          value: "jdbc:postgresql://postgres-service:5432/ejercicio2"
+        - name: SPRING_DATASOURCE_USERNAME
+          valueFrom:
+            configMapKeyRef:
+              name: postgres-config
+              key: POSTGRES_USER
+        - name: SPRING_DATASOURCE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: postgres-secret
+              key: password
+        - name: LOGGING_LEVEL_COM_EJERCICIO2
+          valueFrom:
+            configMapKeyRef:
+              name: comida-api-config
+              key: LOGGING_LEVEL_COM_EJERCICIO2
+        - name: LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_SECURITY
+          valueFrom:
+            configMapKeyRef:
+              name: comida-api-config
+              key: LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_SECURITY
+        livenessProbe:
+          httpGet:
+            path: /actuator/health
+            port: 8080
+          initialDelaySeconds: 60
+          periodSeconds: 30
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /actuator/health
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        resources:
+          requests:
+            memory: "1Gi"
+            cpu: "500m"
+          limits:
+            memory: "2Gi"
+            cpu: "1000m"
+      imagePullSecrets:
+      - name: regcred
+      nodeSelector:
+        node-role: production
+      tolerations:
+      - key: "dedicated"
+        operator: "Equal"
+        value: "production"
+        effect: "NoSchedule"
+

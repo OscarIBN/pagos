@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-config
+  namespace: ejercicio2-prod
+data:
+  POSTGRES_DB: ejercicio2
+  POSTGRES_USER: postgres
+  POSTGRES_HOST: postgres-service
+  POSTGRES_PORT: "5432"
+

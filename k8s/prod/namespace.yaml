@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ejercicio2-prod
+  labels:
+    name: ejercicio2-prod
+    environment: production
+

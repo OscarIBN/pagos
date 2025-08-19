@@ -1,0 +1,11 @@
+E:\pruebatecnica\ejercicio2\src\main\java\com\ejercicio2\dto\ComidaRequest.java
+E:\pruebatecnica\ejercicio2\src\main\java\com\ejercicio2\model\Comida.java
+E:\pruebatecnica\ejercicio2\src\main\java\com\ejercicio2\ComidaApiApplication.java
+E:\pruebatecnica\ejercicio2\src\main\java\com\ejercicio2\service\ComidaService.java
+E:\pruebatecnica\ejercicio2\src\main\java\com\ejercicio2\config\OpenApiConfig.java
+E:\pruebatecnica\ejercicio2\src\main\java\com\ejercicio2\config\SecurityConfig.java
+E:\pruebatecnica\ejercicio2\src\main\java\com\ejercicio2\config\DataInitializer.java
+E:\pruebatecnica\ejercicio2\src\main\java\com\ejercicio2\config\DataInitializationConfig.java
+E:\pruebatecnica\ejercicio2\src\main\java\com\ejercicio2\controller\ComidaController.java
+E:\pruebatecnica\ejercicio2\src\main\java\com\ejercicio2\repository\ComidaRepository.java
+E:\pruebatecnica\ejercicio2\src\main\java\com\ejercicio2\config\TestDataInitializer.java
